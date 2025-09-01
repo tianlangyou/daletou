@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大乐透智能选号</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 内联SVG图标作为favicon -->
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI1NiIgZmlsbD0iI2U3NGMzYyIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjIwIiBmaWxsPSIjZjM5YzEyIi8+PGVsbGlwc2UgY3g9IjI1NiIgY3k9IjI1NiIgcng9IjE5MCIgcnk9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjE1LDEwIi8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTkwIiByPSI0MCIgZmlsbD0iI2U3NGMzYyIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIxNTAiIHI9IjQwIiBmaWxsPSIjZTc0YzNjIiBzdHJva2U9IiNlY2YwZjEiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjE5MCIgcj0iNDAiIGZpbGw9IiNlNzRjM2MiIHN0cm9rZT0iI2VjZjBmMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMjYwIiByPSI0MCIgZmlsbD0iI2U3NGMzYyIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyOTAiIGN5PSIyNzAiIHI9IjQwIiBmaWxsPSIjZTc0YzNjIiBzdHJva2U9IiNlY2YwZjEiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjM0MCIgcj0iMzUiIGZpbGw9IiMzNDk4ZGIiIHN0cm9rZT0iI2VjZjBmMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjkwIiBjeT0iMzQwIiByPSIzNSIgZmlsbD0iIzM0OThkYiIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSIxNjAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA3PC90ZXh0Pjx0ZXh0IHg9IjI0MCIgeT0iMTYwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTI8L3RleHQ+PHRleHQgeD0iMzEwIiB5PSIyMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yNTwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjI3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE4PC90ZXh0Pjx0ZXh0IHg9IjI5MCIgeT0iMjgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzE8L3RleHQ+PHRleHQgeD0iMTgwIiB5PSIzNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wNTwvdGV4dD48dGV4dCB4PSIyOTAiIHk9IjM1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjExPC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iNDIwIiBmb250LWZhbWlseT0iQXJpYWwsICdNaWNyb3NvZnQgWWFIZWknLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWkp+S5kOmAojwvdGV4dD48dGV4dCB4PSIyNTYiIHk9IjQ2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCAnTWljcm9zb2Z0IFlhSGVpJywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmbrog73pgInlj7c8L3RleHQ+PC9zdmc+">
+    <!-- 针对iOS的图标 -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI1NiIgZmlsbD0iI2U3NGMzYyIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjIwIiBmaWxsPSIjZjM5YzEyIi8+PGVsbGlwc2UgY3g9IjI1NiIgY3k9IjI1NiIgcng9IjE5MCIgcnk9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjE1LDEwIi8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTkwIiByPSI0MCIgZmlsbD0iI2U3NGMzYyIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyNDAiIGN5PSIxNTAiIHI9IjQwIiBmaWxsPSIjZTc0YzNjIiBzdHJva2U9IiNlY2YwZjEiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjE5MCIgcj0iNDAiIGZpbGw9IiNlNzRjM2MiIHN0cm9rZT0iI2VjZjBmMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMjYwIiByPSI0MCIgZmlsbD0iI2U3NGMzYyIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyOTAiIGN5PSIyNzAiIHI9IjQwIiBmaWxsPSIjZTc0YzNjIiBzdHJva2U9IiNlY2YwZjEiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9IjM0MCIgcj0iMzUiIGZpbGw9IiMzNDk4ZGIiIHN0cm9rZT0iI2VjZjBmMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjkwIiBjeT0iMzQwIiByPSIzNSIgZmlsbD0iIzM0OThkYiIgc3Ryb2tlPSIjZWNmMGYxIiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSIxNjAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA3PC90ZXh0Pjx0ZXh0IHg9IjI0MCIgeT0iMTYwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTI8L3RleHQ+PHRleHQgeD0iMzEwIiB5PSIyMDAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yNTwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjI3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE4PC90ZXh0Pjx0ZXh0IHg9IjI5MCIgeT0iMjgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzE8L3RleHQ+PHRleHQgeD0iMTgwIiB5PSIzNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wNTwvdGV4dD48dGV4dCB4PSIyOTAiIHk9IjM1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjExPC90ZXh0Pjx0ZXh0IHg9IjI1NiIgeT0iNDIwIiBmb250LWZhbWlseT0iQXJpYWwsICdNaWNyb3NvZnQgWWFIZWknLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWkp+S5kOmAojwvdGV4dD48dGV4dCB4PSIyNTYiIHk9IjQ2MCIgZm9udC1mYW1pbHk9IkFyaWFsLCAnTWljcm9zb2Z0IFlhSGVpJywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mmbrog73pgInlj7c8L3RleHQ+PC9zdmc+">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="大乐透选号">
+    <meta name="theme-color" content="#e74c3c">
+</head>
+<body>
+    <div class="container">
+        <h1>大乐透智能选号</h1>
+
+        <div class="card">
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="main">智能选号</button>
+                    <button class="tab-btn" data-tab="custom">自定义选号</button>
+                    <button class="tab-btn" data-tab="analysis">号码分析</button>
+                    <button class="tab-btn" id="settings-tab" data-tab="settings">设置</button>
+                </div>
+
+                <!-- 主选号面板 -->
+                <div class="tab-content active" id="main-tab">
+                    <div class="controls">
+                        <div class="select-method">
+                            <label for="algorithm">选号方式:</label>
+                            <select id="algorithm">
+                                <option value="ai_advanced" selected>AI智能预测</option>
+                                <option value="hot">热门号码</option>
+                                <option value="cold">冷门号码</option>
+                                <option value="balance">冷热均衡</option>
+                            </select>
+                        </div>
+                        <div class="buttons">
+                            <button id="generateBtn">AI预测选号</button>
+                            <button id="resetBtn">重置</button>
+                            <button id="shareBtn">分享</button>
+                        </div>
+                    </div>
+
+                    <div class="result-container">
+                        <div class="number-group">
+                            <h3>前区号码</h3>
+                            <div id="frontNumbers" class="number-balls"></div>
+                        </div>
+                        <div class="number-group">
+                            <h3>后区号码</h3>
+                            <div id="backNumbers" class="number-balls"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 自定义选号面板 -->
+                <div class="tab-content" id="custom-tab">
+                    <div class="custom-container">
+                        <div class="custom-section">
+                            <h3>前区号码选择 (01-35，选5个)</h3>
+                            <div class="number-selector" id="frontSelector"></div>
+                            <p class="selected-count">已选: <span id="frontSelectedCount">0</span>/5</p>
+                        </div>
+                        <div class="custom-section">
+                            <h3>后区号码选择 (01-12，选2个)</h3>
+                            <div class="number-selector" id="backSelector"></div>
+                            <p class="selected-count">已选: <span id="backSelectedCount">0</span>/2</p>
+                        </div>
+                        <div class="buttons">
+                            <button id="confirmCustomBtn">确认选号</button>
+                            <button id="clearCustomBtn">清空选择</button>
+                            <button id="randomFillBtn">随机填充</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 号码分析面板 -->
+                <div class="tab-content" id="analysis-tab">
+                    <div class="analysis-container">
+                        <div class="update-control">
+                            <p>最后更新: <span id="lastUpdate">未更新</span></p>
+                            <button id="updateDataBtn">更新数据</button>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>号码热度分析</h3>
+                            <div class="chart-tabs">
+                                <button class="chart-tab active" data-area="front">前区</button>
+                                <button class="chart-tab" data-area="back">后区</button>
+                            </div>
+                            <div class="chart-area" id="frontFreqChart"></div>
+                            <div class="chart-area" id="backFreqChart" style="display:none;"></div>
+                        </div>
+
+                        <div class="latest-draws">
+                            <h3>近期开奖结果</h3>
+                            <div id="latestDrawsList"></div>
+                        </div>
+
+                        <div class="prediction-accuracy">
+                            <h3>预测准确性分析</h3>
+                            <div class="accuracy-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">智能推荐准确率:</span>
+                                    <span class="stat-value" id="smartAccuracy">计算中...</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">AI预测准确率:</span>
+                                    <span class="stat-value" id="aiAccuracy">计算中...</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">热号策略准确率:</span>
+                                    <span class="stat-value" id="hotAccuracy">计算中...</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">最佳推荐策略:</span>
+                                    <span class="stat-value" id="bestStrategy">分析中...</span>
+                                </div>
+                            </div>
+                            <div class="trend-analysis">
+                                <h4>号码趋势预测</h4>
+                                <div id="trendPrediction"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设置面板 -->
+            <div class="tab-content" id="settings-content">
+                <!-- 设置内容将通过JavaScript动态添加 -->
+            </div>
+
+            <div class="history-container">
+                <h3>历史选号</h3>
+                <div id="historyList"></div>
+            </div>
+        </div>
+
+                <div class="ai-info-panel">
+            <h3>🤖 AI预测技术说明</h3>
+            <div class="ai-methods">
+                <div class="method-item">
+                    <span class="method-icon">🧠</span>
+                    <span class="method-name">深度学习</span>
+                    <span class="method-desc">4层神经网络分析历史模式</span>
+                </div>
+                <div class="method-item">
+                    <span class="method-icon">🔬</span>
+                    <span class="method-name">集成学习</span>
+                    <span class="method-desc">随机森林+梯度提升+SVM</span>
+                </div>
+                <div class="method-item">
+                    <span class="method-icon">⚛️</span>
+                    <span class="method-name">量子算法</span>
+                    <span class="method-desc">量子叠加态和纠缠分析</span>
+                </div>
+                <div class="method-item">
+                    <span class="method-icon">📊</span>
+                    <span class="method-name">统计分析</span>
+                    <span class="method-desc">贝叶斯+马尔可夫链+时间序列</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info">
+            <p>大乐透玩法：前区选5个号码（01-35），后区选2个号码（01-12）</p>
+            <p class="limit-info">AI算法基于历史数据进行科学分析，每次预测结果都不相同</p>
+            <p class="copyright-info">©️2025 onlysnow®️ liujingyuan <a href="mailto:1257381502@qq.com">1257381502@qq.com</a></p>
+        </div>
+    </div>
+
+    <!-- 分享弹窗 -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>分享我的选号</h3>
+            <div class="share-preview" id="sharePreview"></div>
+            <div class="share-options">
+                <button id="copyTextBtn">复制文本</button>
+                <button id="saveImageBtn">保存图片</button>
+                <button id="wechatShareBtn">微信分享</button>
+            </div>
+            <div class="share-copied-message" id="shareCopiedMsg">已复制到剪贴板</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+    // 注册服务工作线程实现离线功能
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then(registration => {
+                    console.log('Service Worker 注册成功：', registration.scope);
+                })
+                .catch(err => {
+                    console.log('Service Worker 注册失败：', err);
+                });
+        });
+    }
+    </script>
+</body>
+</html>

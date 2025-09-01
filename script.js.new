@@ -1,0 +1,127 @@
+// 分享到微信
+function shareToWechat() {
+    // 获取分享内容
+    const frontNumbers = [];
+    const backNumbers = [];
+    
+    // 获取预览中的号码
+    const frontBalls = sharePreviewEl.querySelectorAll('.share-balls.front .ball');
+    const backBalls = sharePreviewEl.querySelectorAll('.share-balls.back .ball');
+    
+    frontBalls.forEach(ball => frontNumbers.push(ball.textContent));
+    backBalls.forEach(ball => backNumbers.push(ball.textContent));
+    
+    // 创建分享文本
+    const shareText = `大乐透智能选号 ${new Date().toLocaleDateString('zh-CN')}\n` +
+                      `前区号码：${frontNumbers.join(' ')}\n` +
+                      `后区号码：${backNumbers.join(' ')}\n` +
+                      `来自大乐透智能选号应用`;
+    
+    // 判断是否在微信内部浏览器中
+    const isWechat = /MicroMessenger/i.test(navigator.userAgent);
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isWechat) {
+        // 在微信内部可以直接调用微信JS SDK
+        if (typeof wx !== 'undefined' && wx.ready) {
+            try {
+                // 尝试通过微信JS SDK分享
+                wx.ready(function() {
+                    wx.onMenuShareAppMessage({
+                        title: '大乐透智能选号结果', 
+                        desc: shareText,
+                        link: window.location.href,
+                        imgUrl: window.location.origin + '/icon.png', // 应用图标
+                        success: function () {
+                            showMessage('分享成功', 'success');
+                        },
+                        cancel: function () {
+                            showMessage('分享已取消', 'info');
+                        }
+                    });
+                    
+                    wx.onMenuShareTimeline({
+                        title: '大乐透智能选号结果: ' + shareText,
+                        link: window.location.href,
+                        imgUrl: window.location.origin + '/icon.png', // 应用图标
+                        success: function () {
+                            showMessage('分享成功', 'success');
+                        },
+                        cancel: function () {
+                            showMessage('分享已取消', 'info');
+                        }
+                    });
+                    
+                    // 手动触发分享菜单
+                    showMessage('请点击右上角"..."按钮，选择"分享给朋友"或"分享到朋友圈"', 'info');
+                });
+            } catch (error) {
+                console.error('微信分享失败:', error);
+                // 备用方案：复制到剪贴板
+                copyShareTextToClipboard(shareText);
+            }
+        } else {
+            // 微信内但没有SDK，提示用户手动操作
+            showMessage('请点击右上角"..."按钮，选择"分享给朋友"或"分享到朋友圈"', 'info');
+            // 复制到剪贴板，方便用户分享
+            copyShareTextToClipboard(shareText);
+        }
+    } else if (isMobile) {
+        // 移动设备但非微信环境，使用Web Share API或剪贴板
+        if (navigator.share) {
+            navigator.share({
+                title: '大乐透智能选号结果',
+                text: shareText,
+                url: window.location.href
+            })
+            .then(() => showMessage('分享成功', 'success'))
+            .catch((error) => {
+                console.error('分享失败:', error);
+                copyShareTextToClipboard(shareText);
+            });
+        } else {
+            // 不支持分享API，使用剪贴板
+            copyShareTextToClipboard(shareText);
+            showMessage('已复制到剪贴板，请打开微信粘贴给好友', 'info');
+        }
+    } else {
+        // PC端用户
+        copyShareTextToClipboard(shareText);
+        showMessage('已复制到剪贴板，请打开微信粘贴给好友', 'info');
+    }
+    
+    // 辅助函数：复制内容到剪贴板
+    function copyShareTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    showCopiedMessage();
+                })
+                .catch(err => {
+                    console.error('复制失败:', err);
+                    fallbackCopy(text);
+                });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+    
+    // 备用复制方法
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        document.body.appendChild(textarea);
+        textarea.select();
+        
+        try {
+            document.execCommand('copy');
+            showCopiedMessage();
+        } catch (err) {
+            console.error('复制失败:', err);
+            alert('复制失败，请手动复制');
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    }
+}

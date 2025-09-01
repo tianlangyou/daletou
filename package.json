@@ -1,0 +1,29 @@
+{
+  "name": "dlt-smart-assistant",
+  "version": "1.0.0",
+  "description": "大乐透智能体 - 集成爬虫和数据分析的智能选号助手",
+  "main": "api-server.js",
+  "scripts": {
+    "start": "node api-server.js",
+    "dev": "nodemon api-server.js"
+  },
+  "keywords": [
+    "lottery",
+    "大乐透",
+    "crawler",
+    "analysis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "playwright": "^1.40.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+} 
